@@ -4,6 +4,7 @@ import { logger } from '../utils/logger'
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1, 'DATABASE_URL es obligatoria'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET debe tener al menos 32 caracteres'),
+  HMAC_SECRET: z.string().min(32, 'HMAC_SECRET debe tener al menos 32 caracteres').optional(),
   APP_TIMEZONE: z.string().default('America/Caracas'),
   COOKIE_SECURE: z.string().default('false')
 })
